@@ -1,0 +1,11 @@
+node_modules
+sdk
+docs
+coverage
+typings
+types
+*.wxml
+*.wxs
+project.config.json
+design/
+fonts.wxss

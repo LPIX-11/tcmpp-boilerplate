@@ -1,54 +1,139 @@
 {
-	"setting": {
-		"urlCheck": false,
-		"es6": true,
-		"postcss": false,
-		"minified": true,
-		"newFeature": true,
-		"autoAudits": false,
-		"nodeModules": true,
-		"uploadWithSourceMap": true,
-		"uglifyFileName": true,
-		"remoteDebugLogEnable": true,
-		"prefetch": false
-	},
-	"TCMPPLibVersion": "2.2.4",
-	"compileType": "miniprogram",
-	"createTime": 1747392594781,
-	"accessTime": 1747392594781,
-	"packOptions": {
-		"ignore": []
-	},
-	"debugOptions": {
-		"hidedInDevtools": []
-	},
-	"projectname": "TCMPP%20Boilerplate",
-	"scripts": {},
-	"permission": {
-		"scope.album": {
-			"desc": "Used to select media from album"
-		},
-		"scope.camera": {
-			"desc": "Used to capture photos or videos"
-		}
-	},
-	"SASappid": "mp1vl29c7w1xcmbo",
-	"condition": {
-		"search": {
-			"current": -1,
-			"list": []
-		},
-		"conversation": {
-			"current": -1,
-			"list": []
-		},
-		"game": {
-			"currentL": -1,
-			"list": []
-		},
-		"miniprogram": {
-			"current": -1,
-			"list": []
-		}
-	}
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": false,
+    "minified": true,
+    "newFeature": true,
+    "autoAudits": false,
+    "nodeModules": true,
+    "uploadWithSourceMap": true,
+    "uglifyFileName": true,
+    "remoteDebugLogEnable": true,
+    "prefetch": false
+  },
+  "TCMPPLibVersion": "2.2.4",
+  "compileType": "miniprogram",
+  "createTime": 1747392594781,
+  "accessTime": 1747392594781,
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "node_modules"
+      },
+      {
+        "type": "folder",
+        "value": "docs"
+      },
+      {
+        "type": "folder",
+        "value": "coverage"
+      },
+      {
+        "type": "folder",
+        "value": ".husky"
+      },
+      {
+        "type": "folder",
+        "value": ".vscode"
+      },
+      {
+        "type": "folder",
+        "value": "typings"
+      },
+      {
+        "type": "suffix",
+        "value": ".md"
+      },
+      {
+        "type": "suffix",
+        "value": ".test.js"
+      },
+      {
+        "type": "suffix",
+        "value": ".d.ts"
+      },
+      {
+        "type": "file",
+        "value": "package.json"
+      },
+      {
+        "type": "file",
+        "value": "yarn.lock"
+      },
+      {
+        "type": "file",
+        "value": "vitest.config.js"
+      },
+      {
+        "type": "file",
+        "value": "vitest.setup.js"
+      },
+      {
+        "type": "file",
+        "value": "vitest.env.js"
+      },
+      {
+        "type": "file",
+        "value": "eslint.config.js"
+      },
+      {
+        "type": "file",
+        "value": ".prettierrc.json"
+      },
+      {
+        "type": "file",
+        "value": ".prettierignore"
+      },
+      {
+        "type": "file",
+        "value": ".gitignore"
+      },
+      {
+        "type": "file",
+        "value": ".DS_Store"
+      },
+      {
+        "type": "file",
+        "value": "jsconfig.json"
+      },
+      {
+        "type": "file",
+        "value": "utils/config.example.js"
+      }
+    ]
+  },
+  "debugOptions": {
+    "hidedInDevtools": []
+  },
+  "projectname": "TCMPP Boilerplate",
+  "scripts": {},
+  "permission": {
+    "scope.album": {
+      "desc": "Used to select media from album"
+    },
+    "scope.camera": {
+      "desc": "Used to capture photos or videos"
+    }
+  },
+  "SASappid": "mp1vl29c7w1xcmbo",
+  "condition": {
+    "search": {
+      "current": -1,
+      "list": []
+    },
+    "conversation": {
+      "current": -1,
+      "list": []
+    },
+    "game": {
+      "currentL": -1,
+      "list": []
+    },
+    "miniprogram": {
+      "current": -1,
+      "list": []
+    }
+  }
 }
