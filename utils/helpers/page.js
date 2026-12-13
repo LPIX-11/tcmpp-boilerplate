@@ -7,6 +7,10 @@
 // TOAST / LOADING HELPERS
 // ============================================================================
 
+import { createLogger } from '../logger.js';
+
+const log = createLogger('page');
+
 /**
  * Shows a toast message.
  *
@@ -108,7 +112,9 @@ export const createPageHelpers = (page, stateBindings = {}) => {
      */
     unsubscribe() {
       unsubscribers.forEach((unsub) => {
-        if (typeof unsub === 'function') unsub();
+        if (typeof unsub === 'function') {
+          unsub();
+        }
       });
       unsubscribers.length = 0;
     },
@@ -133,7 +139,7 @@ export const createPageHelpers = (page, stateBindings = {}) => {
  *
  * @example
  * const result = await retryAsync(
- *   () => backendAPI.submitOrder(payload),
+ *   () => ordersAPI.submit(payload),
  *   { maxRetries: 3, delayMs: 1000, page: this }
  * );
  */
@@ -143,7 +149,9 @@ export const retryAsync = async (fn, options = {}) => {
   let lastError;
 
   const updateUI = (data) => {
-    if (page && typeof page.setData === 'function') page.setData(data);
+    if (page && typeof page.setData === 'function') {
+      page.setData(data);
+    }
   };
 
   updateUI({ isRetrying: true, retryStatus: '' });
@@ -159,7 +167,7 @@ export const retryAsync = async (fn, options = {}) => {
       return result;
     } catch (error) {
       lastError = error;
-      console.warn(`[Retry] Attempt ${attempt + 1}/${maxRetries + 1} failed:`, error.message);
+      log.warn(`attempt ${attempt + 1}/${maxRetries + 1} failed:`, error.message);
 
       if (attempt < maxRetries) {
         updateUI({ retryStatus: `Failed, retrying in ${delayMs / 1000}s...` });

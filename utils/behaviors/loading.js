@@ -37,6 +37,10 @@
 //   methods: withLoading(fn), setError(msg), clearError()
 // ============================================================================
 
+import { createLogger } from '../logger.js';
+
+const log = createLogger('loading');
+
 export const loadingBehavior = Behavior({
   data: {
     /** Whether an async operation is in progress */
@@ -71,7 +75,7 @@ export const loadingBehavior = Behavior({
         return result;
       } catch (error) {
         const message = error.message || 'An unexpected error occurred';
-        console.error('[Loading] Operation failed:', message);
+        log.error('operation failed:', message);
         this.setData({ hasError: true, errorMessage: message });
       } finally {
         this.setData({ isLoading: false });

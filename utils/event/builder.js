@@ -1,5 +1,8 @@
+import { Validator } from './validator';
 
-import { Validator } from "./validator";
+import { createLogger } from '../logger.js';
+
+const log = createLogger('EventBus');
 
 /**
  * Advanced Event Bus with full validation, async middleware, and replay capabilities
@@ -52,13 +55,21 @@ class EventBus {
     const optionsValidation = Validator.validateOptions(options);
 
     if (this.strictMode) {
-      if (!eventValidation.valid) throw new Error(`Invalid event name: ${eventValidation.error}`);
-      if (!callbackValidation.valid) throw new Error(`Invalid callback: ${callbackValidation.error}`);
-      if (!optionsValidation.valid) throw new Error(`Invalid options: ${optionsValidation.error}`);
+      if (!eventValidation.valid) {
+        throw new Error(`Invalid event name: ${eventValidation.error}`);
+      }
+      if (!callbackValidation.valid) {
+        throw new Error(`Invalid callback: ${callbackValidation.error}`);
+      }
+      if (!optionsValidation.valid) {
+        throw new Error(`Invalid options: ${optionsValidation.error}`);
+      }
     } else {
       if (!eventValidation.valid || !callbackValidation.valid) {
-        this._log(`❌ Validation failed for event '${event}': ${eventValidation.error || callbackValidation.error}`);
-        return () => { }; // Return no-op unsubscribe
+        this._log(
+          `❌ Validation failed for event '${event}': ${eventValidation.error || callbackValidation.error}`
+        );
+        return () => {}; // Return no-op unsubscribe
       }
     }
 
@@ -72,7 +83,7 @@ class EventBus {
       priority: options.priority || 0,
       namespace: options.namespace || null,
       id: this._generateId(),
-      created: Date.now()
+      created: Date.now(),
     };
 
     const listeners = this.events.get(event);
@@ -116,10 +127,12 @@ class EventBus {
       return false;
     }
 
-    if (!this.events.has(event)) return false;
+    if (!this.events.has(event)) {
+      return false;
+    }
 
     const listeners = this.events.get(event);
-    const index = listeners.findIndex(l => l.id === listenerId);
+    const index = listeners.findIndex((l) => l.id === listenerId);
 
     if (index !== -1) {
       const removed = listeners.splice(index, 1)[0];
@@ -151,9 +164,12 @@ class EventBus {
 
     this.events.forEach((listeners, event) => {
       const initialLength = listeners.length;
-      this.events.set(event, listeners.filter(l => l.namespace !== namespace));
+      this.events.set(
+        event,
+        listeners.filter((l) => l.namespace !== namespace)
+      );
       const newLength = this.events.get(event).length;
-      removedCount += (initialLength - newLength);
+      removedCount += initialLength - newLength;
 
       // Clean up empty event arrays
       if (newLength === 0) {
@@ -194,14 +210,16 @@ class EventBus {
       timestamp,
       metadata: {
         source: 'emit',
-        listenersCount: this.events.has(event) ? this.events.get(event).length : 0
-      }
+        listenersCount: this.events.has(event) ? this.events.get(event).length : 0,
+      },
     };
 
     // Run async middleware
     try {
       for (const middleware of this.middleware) {
-        if (eventData.cancelled) break;
+        if (eventData.cancelled) {
+          break;
+        }
         await middleware(eventData);
       }
     } catch (error) {
@@ -255,7 +273,7 @@ class EventBus {
       key,
       value,
       oldValue,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     };
 
     // Record in history
@@ -268,11 +286,11 @@ class EventBus {
 
     if (!silent) {
       // Emit state change events (don't await to prevent blocking)
-      this.emit(`state.${key}`, stateChange).catch(error => {
+      this.emit(`state.${key}`, stateChange).catch((error) => {
         this._log(`❌ Error emitting state change for '${key}':`, error);
       });
 
-      this.emit('state.changed', stateChange).catch(error => {
+      this.emit('state.changed', stateChange).catch((error) => {
         this._log(`❌ Error emitting global state change:`, error);
       });
     }
@@ -313,7 +331,7 @@ class EventBus {
         throw new Error(`Invalid state key: ${keyValidation.error}`);
       }
       this._log(`❌ Invalid state key: ${keyValidation.error}`);
-      return () => { };
+      return () => {};
     }
 
     return this.on(`state.${key}`, callback, options);
@@ -334,13 +352,15 @@ class EventBus {
       return false;
     }
 
-    if (!this.state.has(key)) return false;
+    if (!this.state.has(key)) {
+      return false;
+    }
 
     const value = this.state.get(key);
     this.state.delete(key);
 
     // Emit removal event
-    this.emit(`state.${key}.removed`, { key, value }).catch(error => {
+    this.emit(`state.${key}.removed`, { key, value }).catch((error) => {
       this._log(`❌ Error emitting state removal for '${key}':`, error);
     });
 
@@ -359,7 +379,7 @@ class EventBus {
         throw new Error(`Invalid middleware: ${callbackValidation.error}`);
       }
       this._log(`❌ Invalid middleware: ${callbackValidation.error}`);
-      return () => { };
+      return () => {};
     }
 
     this.middleware.push(middleware);
@@ -391,8 +411,11 @@ class EventBus {
 
     let replayCount = 0;
 
-    this.eventHistory.forEach(eventData => {
-      const matches = event === '*' || eventData.event === event || this._matchesPattern(eventData.event.split('.'), event.split('.'));
+    this.eventHistory.forEach((eventData) => {
+      const matches =
+        event === '*' ||
+        eventData.event === event ||
+        this._matchesPattern(eventData.event.split('.'), event.split('.'));
 
       if (matches && (!filter || filter(eventData))) {
         try {
@@ -420,7 +443,7 @@ class EventBus {
         this._log(`❌ Invalid state key: ${keyValidation.error}`);
         return [];
       }
-      return this.stateHistory.filter(change => change.key === key);
+      return this.stateHistory.filter((change) => change.key === key);
     }
     return [...this.stateHistory];
   }
@@ -437,7 +460,7 @@ class EventBus {
         this._log(`❌ Invalid event name: ${eventValidation.error}`);
         return [];
       }
-      return this.eventHistory.filter(e => e.event === event);
+      return this.eventHistory.filter((e) => e.event === event);
     }
     return [...this.eventHistory];
   }
@@ -468,7 +491,9 @@ class EventBus {
   setHistoryRecording(enabled, maxSize = 1000) {
     this.recordHistory = Boolean(enabled);
     this.maxHistorySize = Math.max(0, Math.floor(maxSize));
-    this._log(`🔧 History recording ${enabled ? 'enabled' : 'disabled'}, max size: ${this.maxHistorySize}`);
+    this._log(
+      `🔧 History recording ${enabled ? 'enabled' : 'disabled'}, max size: ${this.maxHistorySize}`
+    );
   }
 
   /**
@@ -490,7 +515,10 @@ class EventBus {
   getStats() {
     return {
       events: this.events.size,
-      totalListeners: Array.from(this.events.values()).reduce((sum, listeners) => sum + listeners.length, 0),
+      totalListeners: Array.from(this.events.values()).reduce(
+        (sum, listeners) => sum + listeners.length,
+        0
+      ),
       stateKeys: this.state.size,
       middleware: this.middleware.length,
       eventHistory: this.eventHistory.length,
@@ -498,18 +526,20 @@ class EventBus {
       namespaces: this.namespaces.size,
       strictMode: this.strictMode,
       debug: this.debug,
-      recordHistory: this.recordHistory
+      recordHistory: this.recordHistory,
     };
   }
 
   // Private methods
   /**
    * @private
-   * @param {string} event 
-   * @param {*} data 
+   * @param {string} event
+   * @param {*} data
    */
   async _emitToListeners(event, data) {
-    if (!this.events.has(event)) return;
+    if (!this.events.has(event)) {
+      return;
+    }
 
     const listeners = this.events.get(event).slice();
     const toRemove = [];
@@ -530,13 +560,13 @@ class EventBus {
     }
 
     // Remove one-time listeners
-    toRemove.forEach(id => this.off(event, id));
+    toRemove.forEach((id) => this.off(event, id));
   }
 
   /**
    * @private
-   * @param {string} event 
-   * @param {*} data 
+   * @param {string} event
+   * @param {*} data
    */
   async _emitWildcard(event, data) {
     const parts = event.split('.');
@@ -545,16 +575,29 @@ class EventBus {
       if (eventPattern.includes('*')) {
         const patternParts = eventPattern.split('.');
         if (this._matchesPattern(parts, patternParts)) {
-          for (const listener of listeners) {
-            try {
-              await listener.callback(data, event);
-            } catch (error) {
-              this._log(`❌ Error in wildcard listener for '${eventPattern}':`, error);
-              if (this.strictMode) {
-                throw error;
-              }
-            }
-          }
+          await this._callWildcardListeners(listeners, eventPattern, event, data);
+        }
+      }
+    }
+  }
+
+  /**
+   * Calls one pattern's listeners in order. A failure is logged and the next
+   * listener still runs, unless strict mode rethrows it.
+   * @private
+   * @param {Array<Object>} listeners
+   * @param {string} eventPattern
+   * @param {string} event
+   * @param {*} data
+   */
+  async _callWildcardListeners(listeners, eventPattern, event, data) {
+    for (const listener of listeners) {
+      try {
+        await listener.callback(data, event);
+      } catch (error) {
+        this._log(`❌ Error in wildcard listener for '${eventPattern}':`, error);
+        if (this.strictMode) {
+          throw error;
         }
       }
     }
@@ -562,8 +605,8 @@ class EventBus {
 
   /**
    * @private
-   * @param {Array<string>} eventParts 
-   * @param {Array<string>} patternParts 
+   * @param {Array<string>} eventParts
+   * @param {Array<string>} patternParts
    * @returns {boolean}
    */
   _matchesPattern(eventParts, patternParts) {
@@ -572,9 +615,15 @@ class EventBus {
       const pattern = patternParts[i];
       const eventPart = eventParts[i];
 
-      if (pattern === '**') return true; // match the rest
-      if (pattern === '*') continue;     // match any one segment
-      if (pattern !== eventPart) return false;
+      if (pattern === '**') {
+        return true;
+      } // match the rest
+      if (pattern === '*') {
+        continue;
+      } // match any one segment
+      if (pattern !== eventPart) {
+        return false;
+      }
     }
 
     return eventParts.length === patternParts.length;
@@ -582,7 +631,7 @@ class EventBus {
 
   /**
    * @private
-   * @param {EventData} eventData 
+   * @param {EventData} eventData
    */
   _addToHistory(eventData) {
     this.eventHistory.push(eventData);
@@ -611,12 +660,12 @@ class EventBus {
 
   /**
    * @private
-   * @param {string} message 
-   * @param {*} data 
+   * @param {string} message
+   * @param {*} data
    */
   _log(message, data) {
     if (this.debug) {
-      console.log(`[EventBus] ${message}`, data !== undefined ? data : '');
+      log.debug(message, data !== undefined ? data : '');
     }
   }
 }

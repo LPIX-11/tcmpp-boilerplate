@@ -16,7 +16,11 @@ const Validator = {
     }
 
     if (!/^[a-zA-Z0-9._\-*]+$/.test(event)) {
-      return { valid: false, error: 'Event name contains invalid characters. Use only alphanumeric, dots, underscores, and hyphens' };
+      return {
+        valid: false,
+        error:
+          'Event name contains invalid characters. Use only alphanumeric, dots, underscores, and hyphens',
+      };
     }
     return { valid: true };
   },
@@ -46,7 +50,10 @@ const Validator = {
       return { valid: false, error: 'State key cannot be empty' };
     }
     if (key.startsWith('_')) {
-      return { valid: false, error: 'State key cannot start with underscore (reserved for internal use)' };
+      return {
+        valid: false,
+        error: 'State key cannot start with underscore (reserved for internal use)',
+      };
     }
     return { valid: true };
   },
@@ -73,7 +80,7 @@ const Validator = {
       return { valid: false, error: 'options.namespace must be a string' };
     }
     return { valid: true };
-  }
+  },
 };
 
-export { Validator }
+export { Validator };

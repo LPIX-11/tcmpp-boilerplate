@@ -1,3 +1,7 @@
+import { createLogger } from '../logger.js';
+
+const log = createLogger('sculpt');
+
 const operators = {
   /** String operators */
   toLowerCase: (value) => String(value ?? '').toLowerCase(),
@@ -7,13 +11,13 @@ const operators = {
       .replace(/[-_](\w)/g, (_, letter) => letter.toUpperCase())
       .replace(/^\w/, (c) => c.toLowerCase()),
   toTitleCase: (value) =>
-    String(value ?? '').replace(/\w\S*/g, (word) =>
-      word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+    String(value ?? '').replace(
+      /\w\S*/g,
+      (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
     ),
   /** Number & currency operators */
   toFixed: (value, args) => Number(value ?? 0).toFixed(args?.decimals ?? 2),
-  formatNumber: (value, args) =>
-    Number(value ?? 0).toLocaleString(args?.locale || 'en-US'),
+  formatNumber: (value, args) => Number(value ?? 0).toLocaleString(args?.locale || 'en-US'),
   formatCurrency: (value, args) =>
     Number(value ?? 0).toLocaleString(args?.locale || 'en-US', {
       style: 'currency',
@@ -24,7 +28,9 @@ const operators = {
   /** Date operators */
   formatDate: (value, args) => {
     const date = new Date(value);
-    if (isNaN(date)) return null;
+    if (isNaN(date)) {
+      return null;
+    }
     return date.toLocaleDateString(args?.locale || 'en-US', {
       day: '2-digit',
       month: '2-digit',
@@ -34,17 +40,25 @@ const operators = {
   },
   formatTime: (value, args) => {
     const date = new Date(value);
-    if (isNaN(date)) return null;
+    if (isNaN(date)) {
+      return null;
+    }
     return date.toLocaleTimeString(args?.locale || 'en-US', args?.options || {});
   },
   timeAgo: (value) => {
     const date = new Date(value);
     const diff = Date.now() - date.getTime();
     const minutes = Math.floor(diff / 60000);
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes} min ago`;
+    if (minutes < 1) {
+      return 'just now';
+    }
+    if (minutes < 60) {
+      return `${minutes} min ago`;
+    }
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `${hours}h ago`;
+    if (hours < 24) {
+      return `${hours}h ago`;
+    }
     const days = Math.floor(hours / 24);
     return `${days}d ago`;
   },
@@ -77,11 +91,13 @@ const operators = {
  */
 const getSafeValue = (path, data, defaultValue = undefined) => {
   if (typeof data !== 'object' || data === null) {
-    throw new Error("Invalid data provided. Expected an object or array.");
+    throw new Error('Invalid data provided. Expected an object or array.');
   }
 
   return path.split('.').reduce((acc, part) => {
-    if (acc && typeof acc === 'object') return acc[part];
+    if (acc && typeof acc === 'object') {
+      return acc[part];
+    }
     return defaultValue;
   }, data);
 };
@@ -136,18 +152,20 @@ class Sculpt {
    */
   data = ({ data, to }) => {
     /**
-   * Casts a raw value to the specified type.
-   * @param {*} value - The raw value to cast.
-   * @param {string} type - Target type ('number', 'string', 'boolean', 'date').
-   * @returns {*} - Casted value or null if cast failed.
-   */
+     * Casts a raw value to the specified type.
+     * @param {*} value - The raw value to cast.
+     * @param {string} type - Target type ('number', 'string', 'boolean', 'date').
+     * @returns {*} - Casted value or null if cast failed.
+     */
     const castToType = (value, type) => {
       try {
         switch (type) {
           case 'number': {
             /** @type {number} */
             const num = Number(value);
-            if (isNaN(num)) throw new Error(`Cannot cast '${value}' to number`);
+            if (isNaN(num)) {
+              throw new Error(`Cannot cast '${value}' to number`);
+            }
             return num;
           }
           case 'string':
@@ -157,14 +175,16 @@ class Sculpt {
           case 'date': {
             /** @type {Date} */
             const date = new Date(value);
-            if (isNaN(date.getTime())) throw new Error(`Cannot cast '${value}' to date`);
+            if (isNaN(date.getTime())) {
+              throw new Error(`Cannot cast '${value}' to date`);
+            }
             return date;
           }
           default:
             return value;
         }
       } catch (e) {
-        console.warn(`Type cast failed: ${e.message}`);
+        log.warn(`type cast failed: ${e.message}`);
         return null;
       }
     };
@@ -185,10 +205,13 @@ class Sculpt {
 
     const processOperator = (opConfig, data, context) => {
       const { $op, $from, $args } = opConfig;
-      const value = typeof $from === 'string' && $from.startsWith('@link.')
-        ? getTransformedValue($from, data)
-        : $from;
-      if (!operators[$op]) throw new Error(`Operator "${$op}" not registered.`);
+      const value =
+        typeof $from === 'string' && $from.startsWith('@link.')
+          ? getTransformedValue($from, data)
+          : $from;
+      if (!operators[$op]) {
+        throw new Error(`Operator "${$op}" not registered.`);
+      }
       return operators[$op](value, $args, data, context);
     };
 
@@ -201,10 +224,13 @@ class Sculpt {
     const resolveFallback = (paths, data) => {
       for (const path of paths) {
         /** @type {*} */
-        const val = typeof path === 'string' && path.startsWith('@link.')
-          ? getTransformedValue(path, data)
-          : path;
-        if (val !== undefined && val !== null) return val;
+        const val =
+          typeof path === 'string' && path.startsWith('@link.')
+            ? getTransformedValue(path, data)
+            : path;
+        if (val !== undefined && val !== null) {
+          return val;
+        }
       }
       return null;
     };
@@ -219,13 +245,25 @@ class Sculpt {
      * @returns {Array} - Array of processed children.
      */
     const processRecursive = (children, template, key, rename, path) => {
-      if (!Array.isArray(children)) return [];
+      if (!Array.isArray(children)) {
+        return [];
+      }
       return children.map((child, index) => {
         /** @type {Object} */
-        const mapped = mapTemplate(template, child, { index, parent: children, path: `${path}.${index}` });
+        const mapped = mapTemplate(template, child, {
+          index,
+          parent: children,
+          path: `${path}.${index}`,
+        });
         const childKey = key.replace('#', '');
         const childArray = getSafeValue(childKey, child) || [];
-        const recursed = processRecursive(childArray, template, key, rename, `${path}.${index}.${childKey}`);
+        const recursed = processRecursive(
+          childArray,
+          template,
+          key,
+          rename,
+          `${path}.${index}.${childKey}`
+        );
         return { ...mapped, [rename || childKey]: recursed.length > 0 ? recursed : undefined };
       });
     };
@@ -238,8 +276,18 @@ class Sculpt {
      * @returns {*} - Transformed data structure.
      */
     const mapTemplate = (template, data, context = {}) => {
-      if (!data) return null;
-      if (Array.isArray(data)) return data.map((item, index) => mapTemplate(template, item, { index, parent: data, path: `${context.path ?? ''}[${index}]` }));
+      if (!data) {
+        return null;
+      }
+      if (Array.isArray(data)) {
+        return data.map((item, index) =>
+          mapTemplate(template, item, {
+            index,
+            parent: data,
+            path: `${context.path ?? ''}[${index}]`,
+          })
+        );
+      }
 
       /** @type {Object} */
       return Object.keys(template).reduce((result, key) => {
@@ -251,10 +299,8 @@ class Sculpt {
         if (typeof raw === 'function') {
           // Function-based transform with context injection
           result[resolvedKey] = raw(data, context);
-
         } else if (Array.isArray(raw)) {
           result[resolvedKey] = resolveFallback(raw, data);
-
         } else if (typeof raw === 'object' && raw !== null && raw.$map) {
           /** @type {Array} */
           const arr = getTransformedValue(raw.$map, data);
@@ -262,29 +308,45 @@ class Sculpt {
             result[resolvedKey] = raw.$spread ? {} : [];
           } else if (raw.$spread) {
             result[resolvedKey] = arr.reduce((acc, item, index) => {
-              const partial = mapTemplate(raw.$spread, item, { index, parent: arr, path: `${context.path ?? ''}.${resolvedKey}[${index}]` });
+              const partial = mapTemplate(raw.$spread, item, {
+                index,
+                parent: arr,
+                path: `${context.path ?? ''}.${resolvedKey}[${index}]`,
+              });
               return { ...acc, ...partial };
             }, {});
           } else if (raw.$transform) {
-            result[resolvedKey] = arr.map((item, index) => mapTemplate(raw.$transform, item, { index, parent: arr, path: `${context.path ?? ''}.${resolvedKey}[${index}]` }));
+            result[resolvedKey] = arr.map((item, index) =>
+              mapTemplate(raw.$transform, item, {
+                index,
+                parent: arr,
+                path: `${context.path ?? ''}.${resolvedKey}[${index}]`,
+              })
+            );
           } else {
             result[resolvedKey] = arr;
           }
-
         } else if (typeof raw === 'object' && raw !== null && raw.$recursive) {
-          const { $track: keyToUse, $rename: rename, $transform: recursiveTransform } = raw.$recursive;
+          const {
+            $track: keyToUse,
+            $rename: rename,
+            $transform: recursiveTransform,
+          } = raw.$recursive;
           const children = getSafeValue(keyToUse.replace('#', ''), data) || [];
-          const processed = processRecursive(children, recursiveTransform, keyToUse, rename ?? keyToUse.replace('#', ''), `${context.path ?? ''}.${resolvedKey}`);
+          const processed = processRecursive(
+            children,
+            recursiveTransform,
+            keyToUse,
+            rename ?? keyToUse.replace('#', ''),
+            `${context.path ?? ''}.${resolvedKey}`
+          );
           result[resolvedKey] = processed;
-
         } else if (typeof raw === 'object' && raw !== null && raw.$op) {
           result[resolvedKey] = processOperator(raw, data, context);
         } else if (typeof raw === 'object' && raw !== null) {
           result[resolvedKey] = mapTemplate(raw, data, context);
-
         } else if (typeof raw === 'string') {
           result[resolvedKey] = getTransformedValue(raw, data);
-
         } else {
           result[resolvedKey] = raw;
         }
@@ -294,11 +356,11 @@ class Sculpt {
     };
 
     return mapTemplate(to, data);
-  }
+  };
 
   registerOperator = (name, fn) => {
     operators[name] = fn;
-  }
+  };
 }
 
-export const sculpt = new Sculpt()
+export const sculpt = new Sculpt();

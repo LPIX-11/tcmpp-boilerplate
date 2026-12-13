@@ -11,6 +11,10 @@
 // never need try/catch around storage operations.
 // ============================================================================
 
+import { createLogger } from './logger.js';
+
+const log = createLogger('storage');
+
 /**
  * Safely reads a value from local storage.
  *
@@ -28,7 +32,7 @@ const get = (key, defaultValue = null) => {
     // wx returns '' for missing keys, treat as absent
     return value !== '' && value !== undefined ? value : defaultValue;
   } catch (e) {
-    console.warn('[Storage] get failed for key:', key, e.message);
+    log.warn('get failed for key:', key, e.message);
     return defaultValue;
   }
 };
@@ -49,7 +53,7 @@ const set = (key, value) => {
     wx.setStorageSync(key, value);
     return true;
   } catch (e) {
-    console.warn('[Storage] set failed for key:', key, e.message);
+    log.warn('set failed for key:', key, e.message);
     return false;
   }
 };
@@ -68,7 +72,7 @@ const remove = (key) => {
     wx.removeStorageSync(key);
     return true;
   } catch (e) {
-    console.warn('[Storage] remove failed for key:', key, e.message);
+    log.warn('remove failed for key:', key, e.message);
     return false;
   }
 };
@@ -83,7 +87,7 @@ const clear = () => {
     wx.clearStorageSync();
     return true;
   } catch (e) {
-    console.warn('[Storage] clear failed:', e.message);
+    log.warn('clear failed:', e.message);
     return false;
   }
 };
@@ -101,10 +105,11 @@ const clear = () => {
 const info = () => {
   return new Promise((resolve) => {
     wx.getStorageInfo({
-      success: (res) => resolve({
-        currentSize: res.currentSize,
-        limitSize: res.limitSize,
-      }),
+      success: (res) =>
+        resolve({
+          currentSize: res.currentSize,
+          limitSize: res.limitSize,
+        }),
       fail: () => resolve({ currentSize: 0, limitSize: 10240 }),
     });
   });
@@ -123,7 +128,9 @@ const info = () => {
  */
 const getOrSet = (key, factory) => {
   const existing = get(key);
-  if (existing !== null) return existing;
+  if (existing !== null) {
+    return existing;
+  }
 
   const value = factory();
   set(key, value);

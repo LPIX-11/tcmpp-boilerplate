@@ -1,11 +1,11 @@
-import { eventBus } from "./builder";
+import { eventBus } from './builder';
 
 /**
  * TCMPP Event Bus - Enterprise-Grade State Management + Event System
  * Bulletproof, async-ready, and built for production mini-programs
- * 
+ *
  * Global Bus interface with full type safety
- * 
+ *
  * @fileoverview Advanced event bus with full validation, async middleware, and replay capabilities
  * @version 1.0.0
  * @author TCMPP Team
@@ -79,7 +79,22 @@ const Bus = {
    * @param {ListenerOptions} [options] - Listener options
    * @returns {function(): void} Unsubscribe function
    */
-  onState: (key, callback, options) => eventBus.onState(key, callback, options),
+  onState: (key, callback, options) =>
+    eventBus.onState(
+      key,
+      // The bus emits a CHANGE RECORD ({key, value, oldValue, timestamp});
+      // every listener in this app wants the value. Hand it the value first
+      // and the record second — a listener reading `next.primaryColor` off
+      // the record never saw the tenant colour (the home tab stayed grey).
+      (change) =>
+        callback(
+          change && typeof change === 'object' && 'value' in change && 'key' in change
+            ? change.value
+            : change,
+          change
+        ),
+      options
+    ),
 
   /**
    * Remove state
@@ -151,8 +166,7 @@ const Bus = {
 
   // Direct access to instance
   /** @type {EventBus} */
-  instance: eventBus
+  instance: eventBus,
 };
-
 
 export { Bus };

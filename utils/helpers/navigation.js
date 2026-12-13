@@ -12,6 +12,10 @@
 // These helpers add guard logic so callers don't hit silent failures.
 // ============================================================================
 
+import { createLogger } from '../logger.js';
+
+const log = createLogger('nav');
+
 /**
  * Navigates to a page, with automatic fallback to redirectTo
  * when the page stack is at the 10-page limit.
@@ -28,7 +32,7 @@ export const navigateTo = (url) => {
 
     // WeChat enforces a 10-page stack limit
     if (pages.length >= 10) {
-      console.warn('[Nav] Page stack full (10), using redirectTo instead');
+      log.warn('page stack full (10), using redirectTo instead');
       wx.redirectTo({
         url,
         success: resolve,
@@ -41,7 +45,7 @@ export const navigateTo = (url) => {
       url,
       success: resolve,
       fail: (err) => {
-        console.warn('[Nav] navigateTo failed:', err.errMsg, '— trying redirectTo');
+        log.warn('navigateTo failed:', err.errMsg, '— trying redirectTo');
         wx.redirectTo({ url, success: resolve, fail: reject });
       },
     });
@@ -111,7 +115,7 @@ export const navigateBack = (delta = 1) => {
 
     if (pages.length <= 1) {
       // Nothing to go back to — go home instead
-      console.warn('[Nav] No pages to go back to, reLaunching home');
+      log.warn('no pages to go back to, reLaunching home');
       wx.reLaunch({ url: '/pages/index/index', success: resolve, fail: reject });
       return;
     }
@@ -120,7 +124,7 @@ export const navigateBack = (delta = 1) => {
       delta: Math.min(delta, pages.length - 1),
       success: resolve,
       fail: (err) => {
-        console.warn('[Nav] navigateBack failed:', err.errMsg);
+        log.warn('navigateBack failed:', err.errMsg);
         wx.reLaunch({ url: '/pages/index/index', success: resolve, fail: reject });
       },
     });
