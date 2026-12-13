@@ -1,18 +1,22 @@
-<view class="d-flex flex-column w-100" style="min-height: 100vh; background: #f8f9fa;">
+<view class="d-flex flex-column w-100 page" style="{{ rootStyle }}">
   <!-- Custom Navigation Bar -->
   <app-nav-bar title="TCMPP Boilerplate" showBack="{{ false }}" />
 
   <!-- Page Content -->
-  <view class="d-flex flex-column gap-3 p-3" style="flex: 1;">
+  <view class="d-flex flex-column gap-3 p-3 page__body">
 
     <!-- Welcome Section -->
     <view class="d-flex flex-column gap-2" style="padding: 32rpx 0;">
       <app-typography size="24" weight="700" color="#333">
-        Welcome, {{ userName }}
+        Bonjour, {{ userName }}
       </app-typography>
 
       <app-typography size="14" color="#666">
-        This boilerplate provides production-ready patterns for TCMPP mini-apps.
+        Une fondation prête pour la production : identité par le host, broker d’authentification, chemin de paiement sûr, télémétrie.
+      </app-typography>
+
+      <app-typography wx:if="{{ entryLine }}" size="12" color="#085EBD">
+        Lien d’entrée · {{ entryLine }}
       </app-typography>
     </view>
 
@@ -20,10 +24,10 @@
     <app-card>
       <view class="d-flex flex-column gap-2 p-3">
         <app-typography size="16" weight="600" color="#333">
-          EventBus State Management
+          EventBus — état partagé
         </app-typography>
         <app-typography size="13" color="#666">
-          Cross-page communication with state history, middleware, and namespaces.
+          Communication entre pages avec historique, middleware et espaces de noms. Les abonnés reçoivent la valeur.
         </app-typography>
       </view>
     </app-card>
@@ -31,10 +35,10 @@
     <app-card>
       <view class="d-flex flex-column gap-2 p-3">
         <app-typography size="16" weight="600" color="#333">
-          HTTP Client + Auth
+          HTTP + auth broker
         </app-typography>
         <app-typography size="13" color="#666">
-          Session tracking, auto-authentication, unified response format.
+          Aucun secret dans l’app : code à usage unique du host, jeton renouvelé avant chaque appel, en-têtes d’attribution.
         </app-typography>
       </view>
     </app-card>
@@ -42,10 +46,10 @@
     <app-card>
       <view class="d-flex flex-column gap-2 p-3">
         <app-typography size="16" weight="600" color="#333">
-          Data Transformation (Sculpt)
+          Chemin de paiement
         </app-typography>
         <app-typography size="13" color="#666">
-          Declarative JSON mapping for clean API response transformation.
+          Dette enregistrée avant le débit, oracle de vérification, recouvrement automatique : l’inconnu n’est jamais « non ».
         </app-typography>
       </view>
     </app-card>
@@ -53,11 +57,11 @@
     <!-- Action Buttons -->
     <view class="d-flex flex-column gap-2" style="margin-top: 16rpx;">
       <app-button type="primary" bind:onPress="handleNavigateDemo">
-        View Component Demo
+        Voir la démo des composants
       </app-button>
 
       <app-button type="secondary" bind:onPress="handleToggleModal">
-        Open Modal
+        Ouvrir une modale
       </app-button>
     </view>
   </view>
@@ -73,16 +77,16 @@
     bind:close="handleCloseModal"
   >
     <view slot="header">
-      <app-typography size="16" weight="700">Modal Title</app-typography>
+      <app-typography size="16" weight="700">Titre</app-typography>
     </view>
     <view slot="content">
       <app-typography size="14" color="#666">
-        This is a reusable modal component. It supports center and bottom sheet placement, backdrop blur, and header/content/footer slots.
+        Une modale réutilisable : centrée ou en feuille basse, fond flouté, en-tête / contenu / pied en slots.
       </app-typography>
     </view>
     <view slot="footer">
       <app-button type="primary" bind:onPress="handleCloseModal">
-        Close
+        Fermer
       </app-button>
     </view>
   </app-modal>

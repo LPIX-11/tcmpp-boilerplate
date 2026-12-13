@@ -1,11 +1,16 @@
 <wxs src="../../utils/wxs/filters.wxs" module="f" />
 
-<view class="d-flex flex-column w-100" style="min-height: 100vh; background: #f8f9fa;">
-  <!-- Custom Navigation Bar with back button -->
-  <app-nav-bar title="Component Demo" />
+<view class="d-flex flex-column w-100 page" style="{{ rootStyle }}">
+  <!-- Custom Navigation Bar (a tab page: no back arrow) -->
+  <app-nav-bar title="Démo des composants" showBack="{{ false }}" />
 
   <!-- Page Content -->
-  <view class="d-flex flex-column gap-3 p-3" style="flex: 1;">
+  <view class="d-flex flex-column gap-3 p-3 page__body">
+
+    <view class="d-flex align-items-center gap-2">
+      <view class="badge">{{ devLabel }}</view>
+      <app-typography wx:if="{{ entryId }}" size="12" color="#666">Lien d’entrée · id={{ entryId }}</app-typography>
+    </view>
 
     <!-- Stepper Demo -->
     <app-card>
@@ -82,6 +87,36 @@
           This value is synced via EventBus from app.js initialization.
           Changes propagate automatically to all subscribed pages.
         </app-typography>
+      </view>
+    </app-card>
+
+    <!-- QR Demo: a real, scannable code as one image -->
+    <app-card>
+      <view class="d-flex flex-column gap-3 p-3 align-items-center">
+        <app-typography size="16" weight="700" color="#333">
+          QR scannable
+        </app-typography>
+        <app-typography size="13" color="#666">
+          Encodeur embarqué (versions 1–3, ECC M), rendu en UNE image SVG base64 : trois yeux pleins, marge de silence, sombre sur blanc.
+        </app-typography>
+        <view class="qr">
+          <image class="qr__image" src="{{ qrSrc }}" mode="aspectFit" />
+        </view>
+        <text class="qr__code">{{ qrCode }}</text>
+      </view>
+    </app-card>
+
+    <!-- Formatters Demo: French, hand-rolled -->
+    <app-card>
+      <view class="d-flex flex-column gap-2 p-3">
+        <app-typography size="16" weight="700" color="#333">
+          Formateurs (JS)
+        </app-typography>
+        <app-typography size="13" color="#666">
+          Pas d’Intl : les webviews TCMPP n’embarquent pas toujours la locale fr.
+        </app-typography>
+        <app-typography size="14" color="#333">Prix · {{ formattedPrice }}</app-typography>
+        <app-typography size="14" color="#333">Date · {{ formattedDate }}</app-typography>
       </view>
     </app-card>
 

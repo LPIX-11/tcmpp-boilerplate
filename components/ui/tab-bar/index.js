@@ -20,46 +20,49 @@
  */
 Component({
   options: {
-    multipleSlots: true
+    multipleSlots: true,
   },
   properties: {
     tabs: {
       type: Array,
-      value: []
+      value: [],
     },
     default: {
       type: String,
-      value: ''
+      value: '',
     },
-    containerClass: { // For the main tabs wrapper
+    containerClass: {
+      // For the main tabs wrapper
       type: String,
-      value: ''
+      value: '',
     },
-    itemContainerClass: { // For each tab item
+    itemContainerClass: {
+      // For each tab item
       type: String,
-      value: ''
+      value: '',
     },
-    activeItemContainerClass: { // For each active tab item
+    activeItemContainerClass: {
+      // For each active tab item
       type: String,
-      value: ''
-    }
+      value: '',
+    },
   },
   data: {
-    activeKey: ''
+    activeKey: '',
   },
   lifetimes: {
     attached() {
       const tabs = this.data.tabs;
       this.setData({
-        activeKey: this.data.default || (tabs[0] ? tabs[0].key : '')
+        activeKey: this.data.default || (tabs[0] ? tabs[0].key : ''),
       });
-    }
+    },
   },
   methods: {
     onTabClick(e) {
       const key = e.currentTarget.dataset.key;
       this.setData({ activeKey: key });
       this.triggerEvent('changedActive', { key });
-    }
-  }
+    },
+  },
 });

@@ -1,0 +1,14 @@
+<view class="ctb {{hidden ? 'ctb--hidden' : ''}}" style="bottom: {{padBottom}}px;">
+  <view
+    wx:for="{{list}}"
+    wx:key="text"
+    class="ctb__item {{index === selected ? 'ctb__item--on' : ''}}"
+    style="{{index === selected && brandFill ? 'background:' + brandFill + ';color:' + onBrand + ';box-shadow: 0 20rpx 44rpx -20rpx ' + brandFill + ';' : ''}}"
+    bindtap="onTap"
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+  >
+    <view class="ctb__icon icon icon--{{item.icon}}"></view>
+    <text class="ctb__label" wx:if="{{index === selected}}">{{item.text}}</text>
+  </view>
+</view>

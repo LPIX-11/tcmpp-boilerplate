@@ -70,7 +70,9 @@ Component({
 
   methods: {
     normalizeSteps(steps, current) {
-      if (!Array.isArray(steps)) return;
+      if (!Array.isArray(steps)) {
+        return;
+      }
 
       const normalized = steps.map((step, index) => {
         if (typeof step === 'string') {
@@ -99,12 +101,16 @@ Component({
     },
 
     onStepTap(e) {
-      if (!this.data.clickable) return;
+      if (!this.data.clickable) {
+        return;
+      }
 
       const { index } = e.currentTarget.dataset;
       const step = this.data.normalizedSteps[index];
 
-      if (step?.disabled) return;
+      if (step?.disabled) {
+        return;
+      }
 
       this.triggerEvent('change', {
         value: step.value,

@@ -29,7 +29,7 @@
  */
 Component({
   options: {
-    multipleSlots: true
+    multipleSlots: true,
   },
   properties: {
     value: String,
@@ -40,7 +40,7 @@ Component({
     icon: String,
     showResults: { type: Boolean, value: false },
     resultClass: String,
-    results: { type: Array, value: [] }
+    results: { type: Array, value: [] },
   },
   methods: {
     onInput(e) {
@@ -55,6 +55,6 @@ Component({
     },
     onDateChange(e) {
       this.triggerEvent('dateChanged', { value: e.detail.value });
-    }
-  }
+    },
+  },
 });

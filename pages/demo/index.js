@@ -1,20 +1,30 @@
 // ============================================================================
 // DEMO PAGE
-// Demonstrates: stepper, modal, EventBus, WXS filters, Behavior, lifecycle
+// Demonstrates: stepper, modal, EventBus helpers, WXS filters, Behavior,
+// lifecycle, the scannable QR, formatters, the DEV / SIMULATE switches
 // ============================================================================
 
 import { createPageHelpers, showToast } from '../../utils/helpers/page';
 import { loadingBehavior } from '../../utils/behaviors/loading';
+import { qrSvgDataUri } from '../../utils/qr/svg';
+import { formatXOF, formatCardDate } from '../../utils/formatters/index';
+import { config } from '../../utils/config';
 
 const app = getApp();
 const { STATE_KEYS } = app.globalData;
+
+/** The sample code the QR card encodes (a 13-char reference fits version 1). */
+const SAMPLE_CODE = 'BI-2026X7K9Q4';
 
 Page({
   behaviors: [loadingBehavior],
 
   data: {
+    /** Safe-area insets + theme, bound on the root view (published by app.js). */
+    rootStyle: '',
+
     // Stepper state
-    steps: ['Details', 'Review', 'Confirm'],
+    steps: ['Détails', 'Vérification', 'Confirmation'],
     currentStep: 0,
 
     // Modal state
@@ -29,17 +39,45 @@ Page({
     // WXS demo data
     sampleDate: '2024-12-15T10:30:00Z',
     samplePrice: 2500,
-    sampleText: 'This is a long text string that should be truncated by the WXS filter for display',
+    sampleText: 'Un long texte que le filtre WXS tronque pour l’affichage dans une carte étroite',
     sampleStatus: 'active',
+
+    // Formatters (JS side, French, hand-rolled — no Intl)
+    formattedPrice: formatXOF(2500),
+    formattedDate: formatCardDate('2026-09-05T19:00:00'),
+
+    // QR demo: one <image> (base64 SVG), scannable, dark on white
+    qrCode: SAMPLE_CODE,
+    qrSrc: qrSvgDataUri(SAMPLE_CODE),
+
+    // Build flags, so the walk in DevTools says what is real and what is faked
+    devLabel: config.DEV
+      ? config.SIMULATE
+        ? 'DEV · plugins simulés'
+        : 'DEV · plugins réels'
+      : 'PROD',
 
     // Behavior demo data
     behaviorResult: '',
+
+    // A deep link may land here with ?id=…
+    entryId: '',
   },
 
   /**
    * Page initialization
+   * @param {Object} query - `{id}` when a deep link named one
    */
-  async onLoad() {
+  async onLoad(query) {
+    const { eventBus } = app.globalData;
+    this.setData({
+      rootStyle: eventBus.getState(STATE_KEYS.ROOT_STYLE) || '',
+      entryId: (query && query.id) || '',
+    });
+    this._unsubRoot = eventBus.onState(STATE_KEYS.ROOT_STYLE, (style) => {
+      this.setData({ rootStyle: style || '' });
+    });
+
     await app.globalData.initPromise;
 
     // Setup EventBus helpers for automatic state sync
@@ -56,6 +94,9 @@ Page({
   onUnload() {
     if (this._helpers) {
       this._helpers.unsubscribe();
+    }
+    if (typeof this._unsubRoot === 'function') {
+      this._unsubRoot();
     }
   },
 
@@ -104,7 +145,7 @@ Page({
     // Simulate async operation
     setTimeout(() => {
       this.setData({ isSubmitting: false });
-      showToast('Action completed', 'success');
+      showToast('Action terminée', 'success');
     }, 2000);
   },
 
@@ -117,11 +158,14 @@ Page({
    * Automatically manages isLoading/hasError/errorMessage state.
    */
   handleBehaviorDemo() {
-    this.withLoading(async () => {
-      // Simulate an async operation (e.g., API call)
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      this.setData({ behaviorResult: 'Data loaded successfully via Behavior!' });
-    }, { loadingText: 'Loading...' });
+    this.withLoading(
+      async () => {
+        // Simulate an async operation (e.g., API call)
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        this.setData({ behaviorResult: 'Données chargées via le Behavior !' });
+      },
+      { loadingText: 'Chargement…' }
+    );
   },
 
   /**
@@ -130,7 +174,7 @@ Page({
   handleBehaviorError() {
     this.withLoading(async () => {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      throw new Error('Simulated error from Behavior demo');
+      throw new Error('Erreur simulée depuis la démo du Behavior');
     });
   },
 });

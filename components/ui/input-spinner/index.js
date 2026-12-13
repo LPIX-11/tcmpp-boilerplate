@@ -29,7 +29,7 @@ Component({
     name: String,
     containerClass: { type: String, value: '' },
     iconClass: { type: String, value: '' },
-    valueClass: { type: String, value: '' }
+    valueClass: { type: String, value: '' },
   },
   data: {},
   methods: {
@@ -42,6 +42,6 @@ Component({
       if (this.data.value < this.data.max) {
         this.triggerEvent('change', { name: this.data.name, value: this.data.value + 1 });
       }
-    }
-  }
+    },
+  },
 });

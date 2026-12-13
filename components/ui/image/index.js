@@ -54,7 +54,7 @@
 Component({
   options: {
     virtualHost: true,
-    multipleSlots: true
+    multipleSlots: true,
   },
 
   properties: {
@@ -91,7 +91,7 @@ Component({
 
     // Integration
     cacheKey: String,
-    namespace: { type: String, value: 'tc-image' }
+    namespace: { type: String, value: 'tc-image' },
   },
 
   data: {
@@ -100,7 +100,7 @@ Component({
     currentRetry: 0,
     computedSrc: '',
     imageId: '',
-    hasOverlay: false
+    hasOverlay: false,
   },
 
   lifetimes: {
@@ -117,7 +117,7 @@ Component({
 
     detached() {
       this.emit('image:destroyed', { id: this.data.imageId });
-    }
+    },
   },
 
   methods: {
@@ -146,7 +146,7 @@ Component({
         },
         fail: () => {
           this.handleImageError();
-        }
+        },
       });
     },
 
@@ -170,7 +170,7 @@ Component({
       const urls = this.properties.previewUrls || [this.data.computedSrc];
       wx.previewImage({
         current: this.data.computedSrc,
-        urls
+        urls,
       });
     },
 
@@ -202,14 +202,14 @@ Component({
       this.createSelectorQuery()
         .select('.tc-image-overlay')
         .boundingClientRect()
-        .exec(res => {
+        .exec((res) => {
           this.setData({ hasOverlay: res[0] !== null });
         });
     },
 
     isImageCached(key) {
       const cache = wx.getStorageSync('tc-image-cache') || {};
-      return cache[key] && (Date.now() - cache[key].timestamp < 3600000);
+      return cache[key] && Date.now() - cache[key].timestamp < 3600000;
     },
 
     cacheImage(key) {
@@ -235,8 +235,8 @@ Component({
         id: this.data.imageId,
         src: this.data.computedSrc,
         loading: this.data.loading,
-        error: this.data.error
+        error: this.data.error,
       };
-    }
-  }
+    },
+  },
 });

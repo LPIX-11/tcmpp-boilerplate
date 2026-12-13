@@ -1,0 +1,12 @@
+/* Home page. The root view binds `rootStyle` (safe-area insets + theme). */
+
+.page {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+/* Room for the floating custom tab bar (132rpx pill + its bottom offset). */
+.page__body {
+  flex: 1;
+  padding-bottom: calc(180rpx + var(--safe-bottom, 0px));
+}

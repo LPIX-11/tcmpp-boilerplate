@@ -90,14 +90,20 @@ Component({
       const { placement, size } = this.properties;
       const isAtBottom = placement === 'bottom';
 
-      let justify = isAtBottom ? 'flex-end' : 'center';
+      const justify = isAtBottom ? 'flex-end' : 'center';
       let width = '80%';
 
-      if (size === 'sm') width = '60%';
-      else if (size === 'lg') width = '90%';
-      else if (size === 'full') width = '100%';
+      if (size === 'sm') {
+        width = '60%';
+      } else if (size === 'lg') {
+        width = '90%';
+      } else if (size === 'full') {
+        width = '100%';
+      }
 
-      const bottomStyles = isAtBottom ? 'border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;' : '';
+      const bottomStyles = isAtBottom
+        ? 'border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;'
+        : '';
       const styles = `width: ${width} !important; align-self: ${justify};`;
 
       this.setData({
@@ -112,7 +118,9 @@ Component({
     },
 
     hexToRGBA(hex, alpha = 1) {
-      let r = 0, g = 0, b = 0;
+      let r = 0,
+        g = 0,
+        b = 0;
 
       if (hex.length === 4) {
         r = parseInt(hex[1] + hex[1], 16);

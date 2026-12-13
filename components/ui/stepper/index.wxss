@@ -24,7 +24,7 @@
 
 .osn-stepper__step--active {
   background: #fff;
-  border: 2rpx solid var(--bs-primary, #085EBD);
+  border: 2rpx solid var(--bs-primary, #085ebd);
   box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
 }
 
@@ -60,12 +60,12 @@
 }
 
 .osn-stepper__step--active .osn-stepper__indicator {
-  background-color: var(--bs-primary, #085EBD);
+  background-color: var(--bs-primary, #085ebd);
   color: #fff;
 }
 
 .osn-stepper__step--completed .osn-stepper__indicator {
-  background-color: var(--bs-primary, #085EBD);
+  background-color: var(--bs-primary, #085ebd);
   border: none;
   color: #fff;
 }
@@ -103,12 +103,12 @@
 }
 
 .osn-stepper__step--active .osn-stepper__label {
-  color: var(--bs-primary, #085EBD);
+  color: var(--bs-primary, #085ebd);
   font-weight: 700;
 }
 
 .osn-stepper__step--completed .osn-stepper__label {
-  color: var(--bs-primary, #085EBD);
+  color: var(--bs-primary, #085ebd);
   font-weight: 600;
 }
 
@@ -129,7 +129,7 @@
 }
 
 .osn-stepper__line--completed {
-  background: var(--bs-primary, #085EBD);
+  background: var(--bs-primary, #085ebd);
 }
 
 /* ============================================================================
@@ -143,12 +143,12 @@
 }
 
 .osn-stepper--pill .osn-stepper__step--active {
-  border-color: var(--bs-primary, #085EBD);
+  border-color: var(--bs-primary, #085ebd);
   background: #fff;
 }
 
 .osn-stepper--pill .osn-stepper__step--completed {
-  border-color: var(--bs-primary, #085EBD);
+  border-color: var(--bs-primary, #085ebd);
   background-color: rgba(8, 94, 189, 0.05);
 }
 

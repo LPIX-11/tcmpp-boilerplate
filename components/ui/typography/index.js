@@ -30,18 +30,18 @@ Component({
     message: { type: String, value: '' },
 
     // Full property names
-    align:          { type: String, value: 'left' },
-    fontWeight:     { type: String, value: 'normal' },
-    colour:         { type: String, value: '#000000' },
-    fontSize:       { type: String, value: '' },
+    align: { type: String, value: 'left' },
+    fontWeight: { type: String, value: 'normal' },
+    colour: { type: String, value: '#000000' },
+    fontSize: { type: String, value: '' },
     textDecoration: { type: String, value: 'none' },
-    ellipsis:       { type: Boolean, value: false },
-    lineHeight:     { type: String, value: '1.4' },
+    ellipsis: { type: Boolean, value: false },
+    lineHeight: { type: String, value: '1.4' },
 
     // Short aliases (override full names when provided)
-    size:   { type: String, value: '' },
+    size: { type: String, value: '' },
     weight: { type: String, value: '' },
-    color:  { type: String, value: '' },
+    color: { type: String, value: '' },
   },
 
   data: {

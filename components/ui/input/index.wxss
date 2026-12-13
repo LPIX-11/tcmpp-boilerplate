@@ -15,9 +15,9 @@
   background: transparent;
   font-size: inherit;
   outline: none;
-  width: 40ch; 
-  overflow: hidden; 
-  text-overflow: ellipsis; 
+  width: 40ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .osn-input__icon {
@@ -35,7 +35,7 @@
   top: 80rpx;
   background: #fff;
   border-radius: 0 0 20rpx 20rpx;
-  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.06);
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.06);
   overflow: hidden;
 }
 .osn-input__field--picker {

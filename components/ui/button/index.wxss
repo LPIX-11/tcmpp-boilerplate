@@ -28,7 +28,7 @@
   padding: 24rpx 0 !important;
   border: none;
   border-radius: 16rpx;
-  background: var(--bs-primary, #085EBD);
+  background: var(--bs-primary, #085ebd);
   color: #fff;
   font-size: 28rpx;
   font-weight: 700;
@@ -37,9 +37,10 @@
   box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
   position: relative;
   overflow: hidden;
-  transition: transform 0.15s ease-out,
-              box-shadow 0.15s ease-out,
-              opacity 0.15s ease-out;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    opacity 0.15s ease-out;
 }
 
 .osn-btn-primary--pressed {
@@ -67,9 +68,10 @@
   text-align: center;
   box-shadow: none;
   position: relative;
-  transition: transform 0.15s ease-out,
-              background-color 0.15s ease-out,
-              border-color 0.15s ease-out;
+  transition:
+    transform 0.15s ease-out,
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
 }
 
 .osn-btn-secondary--pressed {
@@ -105,5 +107,7 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -15,48 +15,48 @@
  */
 Component({
   options: {
-    virtualHost: true
+    virtualHost: true,
   },
 
   properties: {
     // Styling
     customClass: {
       type: String,
-      value: ''
+      value: '',
     },
 
     // Dimensions (optional overrides)
     width: {
       type: String,
-      value: ''
+      value: '',
     },
 
     height: {
       type: String,
-      value: ''
+      value: '',
     },
 
     // Inline centering (for text-like content)
     inline: {
       type: Boolean,
-      value: false
-    }
+      value: false,
+    },
   },
 
   data: {
-    computedStyle: ''
+    computedStyle: '',
   },
 
   lifetimes: {
     attached() {
       this.updateStyles();
-    }
+    },
   },
 
   observers: {
     'width, height, inline': function () {
       this.updateStyles();
-    }
+    },
   },
 
   methods: {
@@ -76,8 +76,8 @@ Component({
       }
 
       this.setData({
-        computedStyle: styles.join('; ')
+        computedStyle: styles.join('; '),
       });
-    }
-  }
+    },
+  },
 });
