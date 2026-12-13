@@ -32,7 +32,7 @@ utils/event/
 ```javascript
 // Basic subscription
 const unsub = Bus.on('user.loaded', (data) => {
-  console.log('User loaded:', data);
+  log.debug('User loaded:', data);
 });
 
 // With options
@@ -104,9 +104,10 @@ const theme = Bus.getState('app.theme', 'light');  // with default
 ### Subscribe to State Changes
 
 ```javascript
-const unsub = Bus.onState('user.data', (change) => {
-  // change = { key, value, oldValue, timestamp }
-  this.setData({ user: change.value });
+const unsub = Bus.onState('user.data', (user, change) => {
+  // user   = the new value
+  // change = { key, value, oldValue, timestamp } — second, when you need the old value
+  this.setData({ user });
 });
 ```
 
@@ -123,7 +124,7 @@ Middleware intercepts every `emit()` call. Use it for logging, auth guards, or r
 ```javascript
 // Add logging middleware
 const removeMiddleware = Bus.use(async (eventData) => {
-  console.log(`[Event] ${eventData.event}`, eventData.data);
+  log.debug(`[Event] ${eventData.event}`, eventData.data);
 });
 
 // Cancel an event
@@ -144,7 +145,7 @@ Late-joining components can catch up on events they missed:
 ```javascript
 // Replay all 'user.*' events
 const count = Bus.replay('user.*', (data, eventName) => {
-  console.log(`Replayed ${eventName}:`, data);
+  log.debug(`Replayed ${eventName}:`, data);
 });
 
 // With filter
@@ -185,8 +186,8 @@ async onLoad() {
   const userData = Bus.getState(STATE_KEYS.USER_DATA);
   this.setData({ userName: userData?.fullName });
 
-  this._unsubUser = Bus.onState(STATE_KEYS.USER_DATA, (change) => {
-    this.setData({ userName: change.value?.fullName });
+  this._unsubUser = Bus.onState(STATE_KEYS.USER_DATA, (userData) => {
+    this.setData({ userName: userData?.fullName });
   });
 },
 onUnload() {

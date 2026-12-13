@@ -38,9 +38,9 @@ Page({
 
   async onLoad() {
     await this.withLoading(async () => {
-      const data = await backendAPI.getItems();
-      this.setData({ items: data });
-    }, { loadingText: 'Loading...' });
+      const { items } = await itemsAPI.list();
+      this.setData({ items });
+    }, { loadingText: 'Chargement…' });
   },
 });
 ```
@@ -64,6 +64,36 @@ await this.withLoading(asyncFn, {
 ```
 
 If `loadingText` is provided, `wx.showLoading()` is shown during the operation and hidden when complete.
+
+## flagsBehavior (`utils/behaviors/flags.js`)
+
+Injects the remote feature flags (`utils/services/flags.js`) into a page as data, because WXML cannot call functions.
+
+**Data:** `_flags` (`{key: boolean}`), `_maintenance` (`{active, title, message}`)
+**Methods:** `guardFlag(key)` — returns `true` when the action may proceed; otherwise it shows the operator's message in a toast and returns `false`
+
+```javascript
+import { flagsBehavior } from '../../utils/behaviors/flags';
+
+Page({
+  behaviors: [flagsBehavior],
+
+  onPay() {
+    if (!this.guardFlag('checkout.pay')) {
+      return;
+    }
+    // …
+  },
+});
+```
+
+In the template, compare against `false`, never for truthiness. On a cold start with no cache and no network `_flags` is empty, so `!_flags['x']` would hide a feature exactly when the flag service is unreachable:
+
+```xml
+<view wx:if="{{ _flags['home.banner'] !== false }}">…</view>
+```
+
+The behavior re-reads the moment a new blob lands, so a page never shows a stale snapshot. With no `config.FLAGS_URL` nothing is requested and every feature stays on.
 
 ## Creating a New Behavior
 

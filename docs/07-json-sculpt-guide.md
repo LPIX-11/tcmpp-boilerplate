@@ -172,7 +172,7 @@ See `utils/mappers/example.sculpt.js` for complete examples:
 - **UserSchema** — Field extraction, computed `fullName`, formatted `memberSince`
 - **ItemSchema** — Boolean derivation (`isAvailable`), price formatting
 
-## Usage in BackendAPI
+## Usage in an API module
 
 ```javascript
 import { sculpt } from '../json-sculpt/sculpt';
@@ -185,16 +185,20 @@ const user = sculpt.data({ data: rawApiResponse, to: UserSchema });
 const users = sculpt.data({ data: rawUserArray, to: UserSchema });
 ```
 
+The wire shape never reaches a page: the schema runs inside the API module (`utils/apis/<resource>.js`), on the real response and on the fixture alike.
+
 ## Creating Your Own Schema
 
 1. Examine your API response JSON
 2. Define the output shape you want
 3. Create `utils/mappers/your-model.sculpt.js`
 4. Map each field using `@link.path`
-5. Add computed fields with functions
-6. Import and use in your BackendAPI method
+5. Add computed fields with functions (use `utils/formatters` for dates and money — never Intl)
+6. Import and use in your API module
+
+`utils/json-sculpt/sculpt.js` is shared SDK across every mini-program built on this foundation: work around a quirk in the schema, never by editing the engine.
 
 ## See Also
 
-- [API Layer](06-api-layer.md) — Where schemas are used in BackendAPI
+- [API Layer](06-api-layer.md) — Where schemas are used in an API module
 - [Recipes: Creating a Sculpt Schema](14-recipes.md#creating-a-sculpt-schema)

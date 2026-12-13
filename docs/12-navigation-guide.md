@@ -98,8 +98,8 @@ navigateTo('/pages/detail/index?id=42&type=product');
 
 // Receiver — in onLoad
 onLoad(options) {
-  console.log(options.id);    // '42' (always strings)
-  console.log(options.type);  // 'product'
+  log.debug(options.id);    // '42' (always strings)
+  log.debug(options.type);  // 'product'
 }
 ```
 

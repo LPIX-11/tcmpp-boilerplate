@@ -22,6 +22,26 @@ Defined on `:root` in `app.wxss`:
 | `--bs-white` | `#fff` | White |
 | `--bs-gray` | `#F9F9F9` | Light gray |
 
+### Derived brand tokens
+
+`utils/theme.js#buildThemeStyle(colour)` recomputes all four from ONE colour, and `app.js` publishes them on every page root (`ROOT_STYLE`), so a white-label build re-themes every `app-` component with no edit to `app.wxss`. The values below are the baked defaults.
+
+| Variable | Value | Usage |
+|----------|-------|-------|
+| `--bs-primary-strong` | `#074d9a` | Pressed state (L-8%) |
+| `--bs-primary-soft` | `rgba(8, 94, 189, 0.08)` | Selected-row tint, washes |
+| `--bs-primary-ink` | `#085ebd` | The brand as TEXT on white, darkened until it clears AA |
+
+### Safe area
+
+| Variable | Default | Usage |
+|----------|---------|-------|
+| `--safe-top` | `env(safe-area-inset-top, 0px)` | Status bar / notch height; `app.js` binds the measured px on the page root |
+| `--safe-bottom` | `env(safe-area-inset-bottom, 0px)` | Gesture bar height |
+| `--topbar-right` | `36rpx` | Width the host's « … » / « X » capsule takes on the right of a top bar |
+
+Components with style isolation do not see a page's variables: they measure (`utils/safe-area.js`) or read the Bus instead. See [Device & Security](19-device-and-security.md).
+
 ### Typography
 | Variable | Value |
 |----------|-------|
